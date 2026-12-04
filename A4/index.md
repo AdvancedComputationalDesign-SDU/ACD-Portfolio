@@ -1,13 +1,15 @@
 ---
 layout: default
-title: "A4: Agent-Based Modeling for Surface Panelization"
+title: "A4: Parametric Structural Canopy"
 nav_order: 4
 has_children: true
+has_toc: false
 permalink: /A4/
-search_exclude: true
 nav_exclude: false
+search_exclude: true
 ---
 
-<meta http-equiv="refresh" content="0; url={{ '/A4/README.html' | relative_url }}">
+{% assign documentation = '/A4/README.html' | relative_url %}
+<meta http-equiv="refresh" content="0; url={{ documentation }}">
 
-Redirecting to Project Documentation. If you are not redirected automatically, [click here]({{ '/A4/README.html' | relative_url }}).
+[Open Project Documentation]({{ documentation }}).
