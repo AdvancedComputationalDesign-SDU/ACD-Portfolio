@@ -1,15 +1,51 @@
-title: Your Name # EDIT THIS FIELD
-
-# Set baseurl to your repo name for project pages (e.g., "/ACD-Portfolio")
-baseurl: "/ACD-Portfolio" # EDIT THIS FIELD
-
-color_scheme: light #OPTIONAL: "light" or "dark"
-
-# Do not modify parameters below:
-description: ACD-E25 Portfolio
+title: Advanced Computational Design
+description: ACD E26 student portfolio
 remote_theme: just-the-docs/just-the-docs
+color_scheme: light
+search_enabled: true
 
 plugins:
   - jekyll-remote-theme
+  - jekyll-github-metadata
+  - jekyll-optional-front-matter
+  - jekyll-relative-links
 
-search_enabled: true
+# Students can replace each README with plain Markdown from their assignment.
+include:
+  - A1/README.md
+  - A2/README.md
+  - A3/README.md
+readme_index:
+  enabled: false
+exclude:
+  - A4  # The E25 reference stays in Git until the E26 brief is ready.
+
+defaults:
+  - scope: {path: "", type: pages}
+    values: {layout: default, nav_exclude: true}
+  - scope: {path: index.md}
+    values: {nav_exclude: false}
+  - scope: {path: A1/README.md}
+    values:
+      title: A1 · RGB Composition and 3D Surfaces
+      permalink: /A1/
+      nav_order: 2
+      nav_exclude: false
+  - scope: {path: A2/README.md}
+    values:
+      title: A2 · Recursive Geometric Patterns
+      permalink: /A2/
+      nav_order: 3
+      nav_exclude: false
+  - scope: {path: A3/README.md}
+    values:
+      title: A3 · Adaptive Surface Panelization
+      permalink: /A3/
+      nav_order: 4
+      nav_exclude: false
+  - scope: {path: REFLECTION.md}
+    values:
+      title: Individual Written Reflection
+      permalink: /reflection/
+      nav_order: 6
+      nav_exclude: false

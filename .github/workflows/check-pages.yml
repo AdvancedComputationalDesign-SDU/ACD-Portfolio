@@ -1,0 +1,55 @@
+name: Check portfolio pages
+
+on:
+  push:
+    branches: [dev-E26]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Build with the GitHub Pages Jekyll environment
+        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1
+      - name: Verify the project pages and brief links
+        shell: python
+        run: |
+          from html.parser import HTMLParser
+          from os import environ
+          from pathlib import Path
+          from urllib.parse import urljoin, urlsplit
+
+          class Links(HTMLParser):
+              def __init__(self, path, url):
+                  super().__init__()
+                  self.url = url
+                  self.targets = set()
+                  self.feed(path.read_text(encoding="utf-8"))
+
+              def handle_starttag(self, tag, attributes):
+                  href = dict(attributes).get("href")
+                  if tag == "a" and href:
+                      self.targets.add(urlsplit(urljoin(self.url, href)).path)
+
+          site = Path("_site")
+          project = "/" + environ["GITHUB_REPOSITORY"].split("/")[1] + "/"
+          home = Links(site / "index.html", project)
+          for assignment in ("A1", "A2", "A3"):
+              route = project + assignment + "/"
+              report = Links(site / assignment / "index.html", route)
+              source = (Path(assignment) / "README.md").read_text(encoding="utf-8")
+              assert route in home.targets, f"Missing homepage link to {route}"
+              for document in ("BRIEF", "TEMPLATE"):
+                  assert (site / assignment / f"{document}.html").is_file()
+                  if f"]({document}.md" in source:
+                      assert route + document + ".html" in report.targets
+          assert project + "reflection/" in home.targets
+          assert (site / "reflection/index.html").is_file()
+          assert (site / "A3/adaptive_surface_panelization.gh").is_file()
