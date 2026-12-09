@@ -1,115 +1,141 @@
-# ACD-E25 Portfolio Template
+# ACD-E26 Portfolio Template
 
-Use this repository to publish your final portfolio as a cohesive GitHub Pages site bringing together four assignments. The front matter and navigation are pre-wired; you are expected to add/edit the content, images, and code.
+[Open my portfolio website][portfolio-site]
+
+[portfolio-site]: #3-publish-with-github-pages
+
+Use this repository to publish your final portfolio as a GitHub Pages site bringing together four assignments. Each assignment has two pages. **Assignment Brief** displays the course brief, and **Project Documentation** displays your assignment README.
 
 ---
 
 ## 1. Fill Your Assignments
-- Edit only the **body** of each assignment `README.md` (everything below the YAML front matter) and leave the front matter intact (example below).
 
-  ```yaml
-  ---
-  layout: default
-  title: Project Documentation
-  parent: "A1: NumPy Array Manipulation for 2D Pattern Generation"
-  nav_order: 2
-  nav_exclude: false
-  search_exclude: false
-  ---
-  ```
+1. Accept the portfolio assignment in Classroom 50. In GitHub Desktop, clone your individual portfolio repository.
+2. For each completed assignment, open its repository on GitHub, select **Code → Download ZIP**, and extract it. Copy only your completed `README.md`, code, settings and model files into the **existing** assignment folder. For example, your A2 report goes directly in `A2/README.md`. Copying an entire repository folder can bury your report one level too deep or overwrite the portfolio settings. Leave the enclosing folder, `.git/`, `.github/` and any site configuration from the old repository behind.
+3. Each assignment’s `images/` folder contains one supplied figure for its brief. **Do not delete, rename or overwrite that file.** Add your own figures alongside it with descriptive filenames. For example, link to `baseline.png` in your report with `![Baseline](images/baseline.png)`.
 
-- Include (recommended): overview, methods/pseudo-code, parameters & seeds, intermediate + final results with images, reflections, AI acknowledgments (if used).
-- Add/modify code in the assignment folder; store visuals in that assignment’s `images/` folder with descriptive filenames.
-- Reference images using **relative paths** (from the Markdown file):
-  - Example: When editing `A1/README.md`, use `![caption](images/your_image.png)`
-- Do **not** edit `index.md` or `BRIEF.md` files; they provide routing and the brief content.
+| Assignment folder | Supplied brief image to keep |
+| --- | --- |
+| `A1/images/` | `a1_brief_image.png` |
+| `A2/images/` | `a2_brief_image.png` |
+| `A3/images/` | `a3_brief_image.png` |
+| `A4/images/` | `a4_brief_image.jpg` |
+
+Keep each supplied `BRIEF.md` and its figures intact. Add your own results to `README.md`. Keep the portfolio’s `index.md` files in place so readers can reach both pages from the assignment menu.
+
+For A3, save your finished `adaptive_panelization.gh` beside `A3/README.md`. In that report’s **Run Instructions**, add `[Download my Grasshopper definition](adaptive_panelization.gh)` so readers can open your model.
+
+You can use your reports as submitted. If you want to explain a design choice in more detail, you could sketch a step in your algorithm, list the settings for two runs in a table, or annotate a figure to show what changed.
+
+In each report, keep your **Development Record**, your sources, and your note on whether and how you used AI. Together, the four records form your individual written reflection.
 
 ---
 
 ## 2. Update Site Config
-Open `_config.yml` and set:
-- `title`: your name (used in the site header).
-- `baseurl`: `/<repo-name>`
-  - Example: if your repo is `ACD-Portfolio`, use `baseurl: /ACD-Portfolio`
 
-Do not change other settings (`remote_theme`, plugins, etc.) unless you take responsibility for implementing and debugging.
+Open `_config.yml` and replace `Your Name` in the `title` field with your name. It appears at the top of the sidebar and links to your homepage. This is the only required configuration change. You can also change the color scheme from `light` to `dark`. GitHub Pages sets the site path for your repository. If you customize the theme or navigation, check your changes on the published site.
+
+Replace this guide in the root `README.md` with your own introduction and a short description of what you made in each assignment. You can start with the [Landing Page Template](#landing-page-template). Remove its sample wording and placeholders. Write any additional pages in your own words, and use figures from your work to show your results. You can reopen this guide from the README’s **History** on GitHub after you replace it.
 
 ---
 
 ## 3. Publish with GitHub Pages
-1. In GitHub, navigate to **Settings → Pages → Build and deployment**.
-2. Set **Source** to “Deploy from a branch”, select branch `main`, folder `/ (root)`, then **Save**.
-3. Wait for the first build. Your site will appear at:
-   `https://<username>.github.io/<repo-name>/`
 
-Pages rebuilds automatically after each push.
+1. Commit your changes in GitHub Desktop and push to `main`.
+2. In your portfolio repository on GitHub, open **Settings → Pages → Build and deployment**. Use **Deploy from a branch**, branch **main**, folder **/ (root)**. Save if you changed the settings. If you cannot access these settings and your site is missing, email the instructor with your repository link so they can enable Pages.
+3. Allow a few minutes for the build, then open the **Open my portfolio website** link at the top of your README on GitHub. The usual course site address is `https://advancedcomputationaldesign-sdu.github.io/REPOSITORY-NAME/`. Replace `REPOSITORY-NAME` with the exact name of your individual repository.
+
+Pages rebuilds after each push to `main`. Pull the automatic website-link update in GitHub Desktop before making further edits.
+
+### Check Your Published Portfolio
+
+Open your **published site** in a browser and review it as someone who only has that link.
+
+- [ ] Your name appears in the sidebar. The homepage introduces your four projects in your own words. You have removed setup instructions, sample text and placeholders from your homepage and reports.
+- [ ] All four assignment menus open. Each **Assignment Brief** shows the supplied text and figures. Each **Project Documentation** page shows your completed report and Development Record.
+- [ ] Your figures load, tables and code blocks are readable, and project links and model downloads open. Try the A3 Grasshopper download from the published report.
+- [ ] Your code runs and your Grasshopper definitions open with the files you included.
+
+If the site is still missing or shows an older version, check the Pages build under **Actions**. Email the instructor before the deadline with your repository link, the Pages URL you tried and any build error.
+
+---
+
+## 4. Submit to Digital Eksamen
+
+The ZIP you hand in through **Digital Eksamen** is your official submission.
+
+1. Open your portfolio repository on GitHub, select `main`, and confirm that your final commit is visible.
+2. Choose **Code → Download ZIP** to download that version with all four assignment folders.
+3. Follow any filename instructions in Digital Eksamen. Otherwise, use your SDU username followed by `_ACD26_Portfolio.zip`. For example, `abc123@student.sdu.dk` becomes `abc123_ACD26_Portfolio.zip`.
+4. Upload the ZIP to the E26 portfolio hand-in in Digital Eksamen, complete the submission and check that it is marked as submitted. If you change your work before the deadline, download the updated ZIP and make sure Digital Eksamen has the final version.
 
 ---
 
 ## Repository Layout
+
 ```text
-README.md          # Landing page (this file)
-_config.yml        # Site settings (edit only title/baseurl)
-index.md           # Root redirect; do not edit
+README.md          # Setup guide and editable portfolio homepage
+_config.yml        # Site title and color scheme
+index.md           # Displays the root README as the homepage
 A1/ ... A4/        # One folder per assignment
-  ├── index.md     # Front matter; do not edit
-  ├── BRIEF.md     # Assignment brief; do not edit
-  ├── README.md    # Your write-up (keep front matter, edit body)
-  ├── images/      # Diagrams/intermediate/final images
-  └── code files   # Provided scaffolds; extend/replace as needed
+  ├── index.md     # Assignment navigation
+  ├── BRIEF.md     # Assignment brief
+  ├── README.md    # Your project documentation
+  ├── images/      # Supplied course figures and your project images
+  └── project files
 ```
 
 ---
 
-## Checklist Before Publishing
-- [ ] Assignment `README.md` files are complete (no placeholders).
-- [ ] Images are in the correct `images/` folder and referenced with relative paths.
-- [ ] Code runs and matches what you document.
-- [ ] `_config.yml` has your name and correct `baseurl`.
-- [ ] Changes are committed and pushed; GitHub Pages build is green.
-
----
-
 ## Troubleshooting
-- **Broken links/styles:** confirm `baseurl` matches your repo name and front matter is untouched.
-- **Missing images:** verify filenames/paths and that images are committed to the right `images/` folder.
-- **Pages not updating:** check the Pages build status in GitHub Actions (or re-save the Pages settings).
-- **Common pitfalls:** editing/deleting front matter, wrong `baseurl`, images stored in the wrong assignment folder.
+
+- **Missing images.** Check the filename, capitalization and relative path. If `A2/README.md` uses `images/baseline.png`, the file belongs in `A2/images/`.
+- **Project page still shows the starter.** Check that your report replaced `A2/README.md`, for example. A file inside `A2/assignment-main/` is one folder too deep.
+- **Website link still opens the guide.** Once Pages is enabled, run **Actions → Set portfolio website link → Run workflow** on `main`. The `github-pages` deployment also lists the published URL.
 
 ---
 
 ## Landing Page Template
-Use the template below to draft your homepage, replacing the entire content of this `README.md`.
-- First, **customize the text**. You are free to use the template below or craft your own.
-- When you are ready to submit, **remove the surrounding code fence** (the triple backticks) so it renders as your landing page.
-- **Delete the guide sections above** for a clean portfolio homepage.
+
+Use the example below to draft your homepage. Replace the contents of this root `README.md` with the text inside the code fence, then add your name and adapt the descriptions to your work. Keep the website link and its reference definition so your repository links to your published portfolio. Highlights and contact details are optional.
 
 ```md
-# <Your Name> — ACD-E25 Portfolio
+# Your Name — ACD-E26 Portfolio
+
+[Open my portfolio website][portfolio-site]
+
+[portfolio-site]: #assignments
 
 ## Overview
-This portfolio documents four computational design studies developed for Advanced Computational Design. Across the series, I investigate <theme> through <methods/tools>, iterating through prototypes, parameter sweeps, and visual evaluation.
+
+This portfolio documents four computational design studies developed for Advanced Computational Design. Across the series, I investigate [your theme] through [your methods or tools], iterating through prototypes, parameter sweeps and visual evaluation.
 
 ## Assignments
 
-### A1: NumPy Array Manipulation for 2D Pattern Generation
-In A1, I develop a pixel-based pattern generator using NumPy array operations to transform a blank canvas into structured, colorized images. The work focuses on compositional logic (rules + constraints) and controlled randomness to produce a family of variations.
+### [A1: Parametric RGB Composition and 3D Surfaces](A1/)
 
-### A2: Exploring Fractals through Recursive Geometric Patterns
-In A2, I build a recursive geometric system to explore branching and fractal-like growth. I test how parameter choices (e.g., depth, angle, scaling, and spatial influences) affect density, hierarchy, and legibility of the resulting forms.
+In A1, I use NumPy to combine continuous spatial functions into an RGB composition and a matching colored surface. I vary one parameter to explore how it changes both representations.
 
-### A3: Parametric Structural Canopy
-In A3, I design a canopy system driven by a heightmap/field and implemented in Grasshopper/GhPython. I evaluate panelization/tessellation strategies and generate a structural support logic that responds to curvature, span, and local conditions.
+### [A2: Exploring Fractals through Recursive Geometric Patterns](A2/)
 
-### A4: Agent-Based Modeling for Surface Panelization
-In A4, I use agent behaviors to sample and rationalize a surface into a panelized system. I define sensing rules and constraints (e.g., proximity, alignment, boundaries) and iterate on behaviors to balance local decisions with global coherence.
+In A2, I build a recursive geometric system to explore branching and fractal-like growth. I compare how two spatial influences change the growth of the same system.
+
+### [A3: Adaptive Surface Panelization](A3/)
+
+In A3, I panelize a heightmap-driven NURBS surface in Grasshopper. I compare how two starting grids develop as my rule adds grid lines where the panels fit poorly.
+
+### [A4: Parametric Structural Canopy](A4/)
+
+In A4, I design a canopy system driven by a heightmap and implemented in Grasshopper with Python 3. I tessellate the roof, generate branching supports and check where they meet the canopy.
 
 ## Highlights (optional)
-- **Technique:** <one technique you used across assignments>
-- **Best result:** <one outcome + where it appears (A#)>
-- **Next step:** <one concrete extension you would test next>
+
+- **Technique:** [A technique you used across assignments]
+- **Best result:** [One outcome and where it appears]
+- **Next step:** [One extension you would test]
 
 ## Contact (optional)
-- GitHub: <link>
-- Email: <email>
+
+- GitHub: [Your profile]
+- Email: [Your email]
 ```

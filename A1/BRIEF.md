@@ -1,371 +1,333 @@
----
-layout: default
-title: Assignment Brief
-parent: "A1: NumPy Array Manipulation for 2D Pattern Generation"
-nav_order: 1
-nav_exclude: false
-search_exclude: false
----
+# Assignment 1: Parametric RGB Composition and 3D Surfaces
 
-# Assignment 1: NumPy Array Manipulation for 2D Pattern Generation
+![Red, green and blue bands bending across a moiré pattern](images/a1_brief_image.png)
 
-[View on GitHub]({{ site.github.repository_url }})
-
-![Example Image](images/perlin_moire.png)
+<a id="the-creative-challenge"></a>
 
 ## Objective
 
-The goal of this assignment is to create a Python program using NumPy to manipulate a 2-dimensional array and transform a blank canvas into a patterned image. You are asked apply various array operations, introduce randomness, and work with RGB channels to produce full-color images.
+Design a **square RGB composition** whose larger visual structure emerges from interacting continuous mathematical functions. Explore how relatively simple rules can produce interference, distortion, apparent depth, or unexpected color relationships. Then represent the same composition as a colored 3D surface in Matplotlib.
 
----
+Choose a visual question that interests you. Develop your own relationships between fields and channels, investigate a parameter, and explain what the image and surface reveal. The directions below are starting points: you may combine them or propose another approach that meets the same requirements.
+
+<a id="contents"></a>
 
 ## Table of Contents
 
+- [Learning Goals](#learning-goals)
 - [Tasks](#tasks)
 - [Getting Started](#getting-started)
-- [Repository Structure](#repository-structure)
-- [Instructions](#instructions)
-- [Inspiration](#inspiration)
-- [Exploring Advanced Libraries](#exploring-advanced-libraries)
+- [Implementation Guidance](#implementation-guidance)
 - [Submission Guidelines](#submission-guidelines)
-- [Evaluation Criteria](#evaluation-criteria)
 - [Resources](#resources)
+- [Academic Integrity and AI Tool Use](#academic-integrity-and-ai-tool-use)
 - [Contact](#contact)
 
----
+## Learning Goals
+
+- Combine **continuous spatial functions** to define RGB channels with reproducible variation.
+- Connect **array indices and spatial coordinates** so the image and its surface share the same orientation.
+- Derive a **height field** from the composition and explain how the mapping and display scale affect the surface.
+- Use a **controlled parameter study** and a finer sampling grid to explain which features come from your design.
 
 ## Tasks
 
-1. **Initialize a Blank Canvas**
-   - Create an empty 2D NumPy array representing a blank image.
+### Implement Your Design
 
-2. **Array Manipulation**
-   - Use NumPy functions for slicing, indexing, and shape manipulation to create patterns (e.g., stripes, checkerboards, gradients).
+1. **Define a square coordinate domain and grid.** Use equal x/y coordinate spans and `N × N` samples. The RGB array must have shape `(N, N, 3)`. Distinguish spatial coordinates from array indices.
+2. **Combine continuous spatial functions.** At least two components must have meaningful roles, and both x and y must influence the result. Gradients, waves, distance fields, smooth envelopes, and coordinate distortions are possible ingredients. A single unmodified wave or selected rows and columns alone is a starting exercise.
+3. **Use controlled randomness.** Use a fixed seed to vary a parameter such as phase, amplitude, or center position. Record the seed and realized values. The spatial rule must remain continuous for each fixed set of parameters.
+4. **Compose the channels deliberately.** Give red, green, and blue continuous mappings of your fields. Investigate a visible feature arising from their relationships. Use floating-point RGB values in `[0, 1]`.
+5. **Create matching 2D and 3D representations.** Save the square image and derive a continuous scalar height field from the same composition. Render it with Matplotlib's `plot_surface()`, matching coordinates and RGB face colors, and labeled axes. Explain the mapping and displayed scale. The perspective figure itself need not be square.
 
-3. **Introduce Randomness**
-   - Employ NumPy's random module to add variability and uniqueness to your design.
+### Compare Results
 
-4. **Work with RGB Channels**
-   - Extend your array into a 3D array to include RGB color channels.
-   - Assign different colors to different parts of your pattern.
+Compare three values of one parameter. Keep the other settings and random values fixed so you can identify what changed. Re-evaluate the same rule on a finer grid to check how sampling affects the result.
 
-5. **Visualization**
-   - Display and save your generated images using libraries like `matplotlib` or `PIL`.
+### Document Your Work
 
-6. **Documentation**
-   - Write pseudo-code and provide a technical explanation of your transformation processes.
-   - Include visual diagrams if necessary.
-
----
+Explain how your rules produced the selected image and surface. Record a meaningful revision, your parameter study, and your numerical and sampling checks in `README.md`. Include selected AI evidence if you used AI tools.
 
 ## Getting Started
 
-### Prerequisites
+### Environment and First Run
 
-- **Python 3.x**
-- **NumPy**
-- **Matplotlib**
+Use the existing **`acd` course environment** and select its interpreter in VS Code. If needed, follow the [ACD-Tutorials setup](https://github.com/AdvancedComputationalDesign-SDU/ACD-Tutorials/blob/main/README.md) and shared [environment.yml](https://github.com/AdvancedComputationalDesign-SDU/ACD-Tutorials/blob/main/environment.yml).
 
-### Installation
+Clone your individual assignment repository using the course access instructions. From its folder, run:
 
-Install dependencies using `pip` as needed:
-
-```bash
-pip install numpy matplotlib
+```sh
+conda activate acd
+python pattern_generator.py
 ```
 
----
+The starter produces a simple ramp and saves `images/my_pattern.png` and `images/my_surface.png`. It demonstrates the workflow; your composition must develop its fields and channel rules. Later runs overwrite those filenames, so preserve variants under distinct names.
 
-## Repository Structure
+The starter and guidance below cover the core workflow within this repository. Course tutorials provide further practice; additional libraries are optional.
 
-```
-A1/
-├── index.md                    # Do not edit front matter or content
-├── README.md                   # Project documentation; Keep front matter, replace the rest with your project documentation
-├── BRIEF.md                    # Assignment brief; Do not edit front matter or content
-├── pattern_generator.py        # Your code implementation
-└── images/                     # Add diagram, intermediary, and final images here
-    ├── perlin_moire.png        # Assignment brief image; Do not delete
-    └── ...
-```
+### Starter Files
 
-- `README.md`: This file; update this file with your assignment write-up.
-- `pattern_generator.py`: The Python script where you will write your code.
-- `TEMPLATE.md`: Markdown fil template for your pseudo-code and technical explanations.
-- `images/`: Directory to save your generated images.
+| File or folder | Purpose |
+| --- | --- |
+| [`pattern_generator.py`](pattern_generator.py) | Generate the RGB composition and its matching surface. |
+| `README.md` | Your report and captioned figures. |
+| `BRIEF.md` | Course brief. Keep this file and its supplied figure. |
+| `images/` | The supplied brief figure and your outputs and comparisons. |
 
----
+## Implementation Guidance
 
-## Instructions
+### Workflow
 
-1. **Clone the Repository**
+<a id="design-and-numerical-guidance"></a>
 
-   - In GitHub Classroom, accept the assignment and clone the repository using GitHub Desktop or the command line.
+**Continuity concerns the underlying functions.** A function `f(x, y)` assigns a value throughout the domain; small coordinate changes produce small value changes. Arrays store discrete samples. You can write the mathematics as sequential NumPy calculations: a Python `def` is not required. The required spatial functions, RGB mappings, and height mapping must remain continuous throughout the square domain. Explain this through your rules; visual smoothness alone is not proof.
 
-2. **Set Up Your Environment**
+**Treat boundaries deliberately.** Slicing, shifting, and cropping are useful when the resulting composition still samples continuous functions over a square domain. A wrapped seam or zero-filled edge that introduces a jump does not qualify. Evaluating fields over a larger domain and cropping is one option. Keep coordinate displacements fixed when changing resolution; a fixed pixel shift changes its spatial distance on a finer grid.
 
-   - Ensure all dependencies are met.
-   - Familiarize yourself with the repository structure.
+#### Partial NumPy Examples
 
-3. **Implement the Tasks**
+<details markdown="1">
+<summary>Expand coordinate setup, field building blocks, and a worked numerical check</summary>
 
-   - Open `pattern_generator.py`.
-   - Develop your own approach to generate unique 2D patterns.
-   - Add comments to explain your code.
+These are partial ingredients to inspect and adapt. Develop your own combination and channel relationships in `pattern_generator.py`.
 
-4. **Version Control with Git**
+##### An Algorithm Outline
 
-   - Make regular commits with meaningful messages.
-   - Push your commits to the GitHub repository.
+Your pseudo-code can follow this sequence. Expand it with your actual mathematical rules and parameters:
 
-5. **Generate and Save Images**
-
-   - Run your script to generate patterns.
-   - Save the output images in the `images/` folder.
-
-6. **Document Your Work**
-
-   - Open `TEMPLATE.md`.
-   - Write your pseudo-code outlining the logic of your program.
-   - Provide a technical explanation (max 300 words) of your transformations.
-   - Include any output images or diagrams (optional) in your submission.
-
-7. **Review and Finalize**
-
-   - Ensure your code is well-commented and clean.
-   - Double-check your documentation for clarity and completeness.
-   - Verify that all generated images are saved in the correct folder.
-
----
-
-## Inspiration
-
-To spark your creativity, here are some examples of patterns and designs that can be generated through pixel-level manipulation. Exploring these concepts might inspire your own unique patterns.
-
-### 1. Conway's Game of Life
-
-- **Description**: A cellular automaton devised by mathematician John Conway. It consists of a grid of cells that evolve through iterations based on simple rules, leading to complex behaviors.
-
-- **Learn More**:
-  - [Wikipedia](https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life)
-  - [Interactive Simulator](https://playgameoflife.com/)
-
-### 2. Perlin Noise
-
-- **Description**: A type of gradient noise used to create natural appearing textures on computer-generated surfaces. Commonly used for procedural texture generation.
-
-- **Learn More**:
-  - [Wikipedia](https://en.wikipedia.org/wiki/Perlin_noise)
-
-### 3. Turing (Reaction-Diffusion) Patterns
-
-- **Description**: Patterns that arise from the reaction-diffusion system described by Alan Turing, leading to patterns like spots and stripes in animal coats.
-
-- **Learn More**:
-  - [Wikipedia](https://en.wikipedia.org/wiki/Turing_pattern)
-
-### 4. Random Walks and Brownian Motion
-
-- **Description**: Paths that consist of a succession of random steps, which can be visualized as patterns.
-
-- **Learn More**:
-  - [Wikipedia](https://en.wikipedia.org/wiki/Brownian_motion)
-
-### 5. Sine Wave Interference Patterns
-
-- **Description**: Combining multiple sine waves can create interference patterns, resulting in interesting visual effects.
-
-- **Learn More**:
-  - [Wikipedia](https://en.wikipedia.org/wiki/Wave_interference)
-
-### 6. Dithering Algorithms
-
-- **Description**: Techniques to simulate color depth variations using patterns, such as Floyd-Steinberg dithering.
-
-- **Learn More**:
-  - [Wikipedia](https://en.wikipedia.org/wiki/Dither)
-  - [Dithering Explained](https://surma.dev/things/ditherpunk/)
-
-Feel free to explore such tangential concepts and incorporate ideas from them into your assignment. Remember, creativity and originality are encouraged!
-
----
-
-## Exploring Advanced Libraries
-
-While NumPy and Matplotlib are powerful tools for array manipulation and visualization, exploring additional libraries can enhance your capabilities and open up new possibilities. Below are two well established libraries you might find interesting to use in this assignment:
-
-### 1. scikit-image (`skimage`)
-
-**Description**:
-
-- **scikit-image** is an open-source image processing library for Python. It provides a collection of algorithms for image processing, including filtering, morphology, feature detection, and more.
-
-**Key Features**:
-
-- **Image Filtering**: Apply filters like Gaussian blur, edge detection, etc.
-- **Morphological Operations**: Perform dilation, erosion, opening, and closing.
-- **Feature Detection**: Detect corners, blobs, and other features.
-- **Color Space Conversion**: Convert images between different color spaces.
-
-**Installation**:
-
-```bash
-pip install scikit-image
+```text
+Choose a square domain, sample resolution, parameters, and random seed.
+Evaluate the continuous component fields at the coordinate samples.
+Combine or transform those fields to define red, green, and blue.
+Stack the channels and inspect shapes, finite values, and ranges.
+Derive height from the same composition and check its values and display limits.
+Render and save the image and matching colored surface.
+Repeat a controlled parameter comparison and a finer-resolution check.
 ```
 
-**Example Use**:
+##### Coordinates and Samples
+
+Rows store samples at y coordinates; columns store samples at x coordinates. This square grid represents the continuous domain `[0, 1] × [0, 1]`:
 
 ```python
-from skimage import data, filters, color
-import matplotlib.pyplot as plt
-
-# Load an example image
-image = data.coins()
-
-# Apply edge detection filter
-edges = filters.sobel(image)
-
-# Display the original and processed images
-fig, ax = plt.subplots(1, 2, figsize=(10, 5))
-ax[0].imshow(image, cmap='gray')
-ax[0].set_title('Original')
-ax[0].axis('off')
-
-ax[1].imshow(edges, cmap='gray')
-ax[1].set_title('Edges')
-ax[1].axis('off')
-
-plt.show()
-```
-
-**Learn More**:
-
-- [scikit-image Documentation](https://scikit-image.org/docs/stable/)
-- [scikit-image Tutorials](https://scikit-image.org/docs/stable/auto_examples/)
-
----
-
-### 2. OpenCV (`cv2`)
-
-**Description**:
-
-- **OpenCV** (Open Source Computer Vision Library) is a comprehensive library for computer vision and image processing. It supports a wide range of operations, including image transformations, feature detection, object recognition, and more.
-
-**Key Features**:
-
-- **Image and Video I/O**: Read and write images and videos.
-- **Geometric Transformations**: Resize, rotate, warp, and affine transformations.
-- **Color Space Conversion**: Convert images between color spaces.
-- **Filtering**: Apply various filters for smoothing, sharpening, etc.
-
-**Installation**:
-
-```bash
-pip install opencv-python
-```
-
-**Example Use**:
-
-```python
-import cv2
 import numpy as np
-import matplotlib.pyplot as plt
 
-# Create a blank canvas
-canvas = np.zeros((200, 200, 3), dtype=np.uint8)
-
-# Draw a red circle
-center_coordinates = (100, 100)
-radius = 50
-color = (0, 0, 255)  # OpenCV uses BGR format
-thickness = -1  # Fill the circle
-cv2.circle(canvas, center_coordinates, radius, color, thickness)
-
-# Convert BGR to RGB for displaying with Matplotlib
-canvas_rgb = cv2.cvtColor(canvas, cv2.COLOR_BGR2RGB)
-
-# Display the image
-plt.imshow(canvas_rgb)
-plt.axis('off')
-plt.show()
+canvas_size = 96
+coords = np.linspace(0, 1, canvas_size)
+x, y = np.meshgrid(coords, coords)
 ```
 
-**Learn More**:
+Both arrays have shape `(96, 96)`. `x[0, -1]` is `1`, while `y[0, -1]` is `0`. Changing `canvas_size` changes the sampling, not the domain. Run this setup before trying the following independent building blocks.
 
-- [OpenCV Documentation](https://docs.opencv.org/master/)
-- [OpenCV Python Tutorials](https://docs.opencv.org/master/d6/d00/tutorial_py_root.html)
 
----
+##### An Oriented Wave
 
-### How to Integrate These Libraries into Your Assignment
+```python
+seed = 26
+rng = np.random.default_rng(seed)
+phase = rng.uniform(0, 2 * np.pi)
+wave = 0.5 + 0.5 * np.sin(2 * np.pi * (2 * x + y) + phase)
+print("Phase:", phase)
+```
 
-- **Advanced Processing**: Use `skimage` or `OpenCV` to apply advanced image processing techniques to your patterns, such as filters (`gaussian`, `sobel`, `threshold`, etc.) or geometric transformations (`rotate`, `scale`, etc.).
+The phase is one random parameter fixed across the image. The coefficients of x and y control direction and repetition. This component alone is not the completed assignment: investigate its relationship with another field and with the channels. For a moiré investigation, consider how a second orientation or frequency changes the combined structure.
 
-- **Additional Functionality**: Explore functionalities like morphological operations (`erode`, `dilate`, etc.) to enhance your patterns.
+##### A Smooth Influence
 
-- **Color Space Manipulation**: Experiment with different color spaces (e.g., HSV, LAB) to create unique color effects.
+```python
+width = 0.2
+center_x, center_y = 0.35, 0.65
+influence = np.exp(-((x - center_x)**2 + (y - center_y)**2) / (2 * width**2))
+```
 
-**Note**:
+This Gaussian influence is strongest near its center and decays continuously. Keep `width` positive. It can concentrate a wave in one region, influence a coordinate displacement, or contribute to a blend between territories. Seeded center positions offer controlled variation. For several territories, normalize positive influence weights by their sum; assigning a color by the winning center creates hard boundaries instead.
 
-- While exploring these libraries is encouraged, ensure that you understand the methods you are using and can explain them in your documentation.
+##### A Coordinate Distortion
 
----
+```python
+strength = 0.08
+u = x + strength * np.sin(2 * np.pi * y)
+v = y + strength * np.sin(2 * np.pi * x)
+```
+
+These are new coordinates, not RGB values. Evaluate a chosen field at `(u, v)` to see the effect of bending its coordinate system. Analytic functions can often be evaluated outside the original bounds; do not silently wrap or clamp displaced coordinates. For chromatic lenses, explore how different continuous displacement rules affect the three channels.
+
+##### A Distance Field
+
+```python
+distance = np.sqrt((x - 0.35)**2 + (y - 0.65)**2)
+```
+
+Distance changes continuously across the domain, including at its center; continuity does not require a derivative everywhere. Distance can drive rings, a smooth falloff, or relationships among multiple centers. A sum, product, or continuous blend can combine components, but explain the role of each rather than adding an ingredient only to meet a count.
+
+##### A Small Check and a Model Explanation
+
+Use an asymmetric rule to detect swapped axes even on a square grid:
+
+```python
+probe = 0.25 * x + 0.75 * y
+observed = np.array([probe[0, 0], probe[0, -1], probe[-1, 0], probe[-1, -1]])
+expected = np.array([0.0, 0.25, 0.75, 1.0])
+print("Corner values:", observed)
+print("Matches prediction:", np.allclose(observed, expected))
+```
+
+An example of useful reasoning is: "I predicted 0.25 at `(1, 0)` and 0.75 at `(0, 1)` because y has three times the weight of x. The reported corner values matched. This checked the coordinate calculation; I also inspected the exported image because numerical values alone do not establish its display orientation."
+
+Your own check should target your composition. Possible questions include a value at a field center, a known wave phase, a boundary match, or whether a height mapping removes variation. In the Development Record, connect intention → prediction → change → observation → decision. One experiment may also support your parameter study and AI record.
+
+</details>
+
+### Checks
+
+- **Inspect values before rendering.** Check shapes, finite values, and ranges. Choose any remapping explicitly; independently rescaling each variant by its own min/max can conceal amplitude differences. Value clipping preserves continuity of a continuous field but flattens values beyond the retained interval; quantization can introduce jumps. Explain either operation where used.
+- **Choose and inspect the height mapping.** One channel, a continuous channel combination, or grayscale intensity are possible choices. For `R = F`, `G = 1 - F`, `B = 0.5`, the mean is always `0.5`: a colorful composition can produce a flat surface. Explain your reason for retaining or changing such a mapping. The starter fits height-axis limits to the data; use common fixed limits when comparing surface variants. State the vertical aspect ratio and any scale change. Heights have no physical units unless you define them.
+- **Check sampling.** Re-evaluate the same rule on the same domain at a finer square resolution, keeping random parameters fixed. Inspect new or changed features. Using `2 * N - 1` samples places the original samples at every second location. Regenerating random pixels on the new grid changes the field even with the same seed. Start with a full-grid surface; justify any reduction by comparing it with the full view. Select coordinates, height, and color samples identically, and keep display/export orientations consistent.
+
+### Optional Explorations
+
+#### Directions to Explore
+
+Choose one direction, combine ideas, or develop your own. You are not expected to complete every direction. Each project must meet the tasks above; seeded variation can be introduced into any route. The further-reading links offer visual and conceptual background.
+
+##### Moiré Worlds
+
+**Can two regular patterns create an unexpected third pattern?** Combine continuous grids or wave fields with slightly different orientations, scales, or centers. Give the channels different relationships to those layers. Explore relative angle, frequency difference, phase, or blending strength, and look for broad rhythms emerging from fine structure.
+
+**Further reading:** [Moiré patterns on Wikipedia](https://en.wikipedia.org/wiki/Moir%C3%A9_pattern).
+
+##### Chromatic Lenses
+
+**What if red, green, and blue experience different distortions?** Use a smooth influence field to displace coordinates differently for each channel, then evaluate another pattern at those coordinates. Explore lens position, radius, displacement strength, and channel differences. Investigate when a recognizable structure appears to bend, separate, or fold.
+
+**Further reading:** [Chromatic aberration on Wikipedia](https://en.wikipedia.org/wiki/Chromatic_aberration) (optical inspiration).
+
+##### Soft Territories
+
+**How can regions compete and merge without hard boundaries?** Place seeded centers across the domain and assign each a smoothly decreasing influence. Blend colors according to their relative influence, or use the influences to modulate another field. Explore center positions, influence widths, strengths, and palettes. Avoid assigning a fixed color only to the winning region.
+
+**Further reading:** [Gaussian functions on Wikipedia](https://en.wikipedia.org/wiki/Gaussian_function).
+
+##### Signals Meeting
+
+**What happens where localized patterns overlap?** Multiply waves by smooth envelopes so their influence is concentrated in selected areas. Combine packets with different orientations, positions, or phases. Explore separation, envelope width, wavelength, and relative strength. Look for places where local interactions change the reading of the whole image.
+
+**Further reading:** [Wave packets on Wikipedia](https://en.wikipedia.org/wiki/Wave_packet).
+
+##### Invented Topographies
+
+**Can your composition suggest hills, folds, craters, or strata?** Combine continuous hills, depressions, ridges, or distance fields, and map their relationships into RGB. Derive height from those channels and examine what survives the mapping. Explore feature widths, amplitudes, positions, and color relationships. The surface is a visual encoding, not necessarily a physical landscape.
+
+**Further reading:** [Heightmaps on Wikipedia](https://en.wikipedia.org/wiki/Heightmap).
+
+##### Seamless Worlds
+
+**Can one square belong to an apparently endless composition?** Combine functions that match continuously at opposite edges. Explore periodic components, phase offsets, and channel combinations, and show neighboring copies if useful. A square image is required for everyone; seamless tiling is an optional additional challenge. Check the boundary values rather than relying on wrapping alone.
+
+**Further reading:** [Periodic functions on Wikipedia](https://en.wikipedia.org/wiki/Periodic_function).
+
+The [partial NumPy examples](#partial-numpy-examples) provide mathematical building blocks and a worked check. Further optional investigations include coherent noise, smooth color-space transformations, and filters or warps applied to your own fields. Hard masks, quantization, dithering, or discrete simulations may appear as separately labeled extras; they cannot replace the required continuous image, surface, or parameter study.
+
+#### Optional Tools and Further Exploration
+
+<details markdown="1">
+<summary>Expand library references and additional routes</summary>
+
+
+NumPy and Matplotlib are sufficient for the suggested directions. scikit-image is already included in the shared course environment; OpenCV is optional and would need its own environment setup. Libraries should support an explained rule, not obscure the core field and channel relationships.
+
+| Route | Useful starting reference | What to investigate |
+| --- | --- | --- |
+| Geometric warps | [scikit-image swirl](https://scikit-image.org/docs/stable/auto_examples/transform/plot_swirl.html) | Coordinate maps, interpolation, and boundary handling. |
+| Color relationships | [scikit-image color examples](https://scikit-image.org/docs/stable/auto_examples/color_exposure/plot_rgb_to_hsv.html) | How smoothly varying color components change the RGB result; check any hue wrap. |
+| Filtering | [scikit-image filters](https://scikit-image.org/docs/stable/api/skimage.filters.html) | How filtering changes your generated fields, their scale, and their boundaries. |
+| Coherent noise | [Ken Perlin's reference implementation](https://mrl.cs.nyu.edu/~perlin/noise/) | A function evaluated at coordinates, with fixed random parameters. Gaussian-filtered pixel noise is not Perlin noise. |
+| Coordinate and color ideas | [The Book of Shaders: transforms](https://thebookofshaders.com/08/) and [color](https://thebookofshaders.com/06/) | Visual ideas expressed in GLSL; adapt the relevant continuous mathematics to NumPy. |
+| Further image tools | [OpenCV Python tutorials](https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html) | Selected transformations or processing operations, including any BGR/RGB conversion. |
+
+Discrete references such as cellular automata or dithering can inform separately labeled additional experiments. For example, cell positions could locate smooth influences in a new continuous field; a discrete raster alone would not satisfy the core task. Numerical simulations and advanced methods are optional. Credit sources and explain how any adapted approach meets the assignment.
+
+Array processing requires an explanation of the continuous spatial function or interpolation being sampled. Use the same spatial rule for your finer-resolution comparison.
+
+</details>
 
 ## Submission Guidelines
 
-- **What to Submit**:
-  - Updated `pattern_generator.py` with your code.
-  - Completed `README.md` with pseudo-code and explanations.
-  - Generated images in the `images/` folder.
-  - Ensure all changes are committed and pushed to your GitHub repository.
+### What to Submit
 
-- **Submission Checklist**:
-    - [ ] `pattern_generator.py` is implemented and the code runs without errors.
-    - [ ] The code is well-commented, explaining each major step.
-    - [ ] `README.md` is filled out completely.
-    - [ ] Generated images are saved in the `images/` folder and referenced in your documentation if needed.
-    - [ ] All changes are committed with meaningful messages.
-    - [ ] All commits are pushed to your GitHub repository.
+Present your completed project in `README.md`. You may reorganize or combine sections while retaining all required evidence.
 
----
+Submit through your individual assignment repository. Check the course announcement for the deadline, access details and any additional submission instructions. Include the following items.
 
-## Evaluation Criteria
+- Runnable `pattern_generator.py` and supporting files, with environment, parameters, seed, and realized random values.
+- Pseudo-code, mathematical expressions, or a precise algorithm, plus a technical explanation of **at most 300 words**.
+- The selected square RGB image, matching colored surface, and labeled three-value comparison, embedded with captions from `images/`.
+- The Development Record, including numerical and finer-resolution checks.
+- Selected AI evidence or an explicit no-AI statement, and references crediting all borrowed material.
 
-- **Correct Application of Array Manipulation Methods**
-  - Effective use of array operations to create patterns.
-  - Creativity in design and manipulation.
+The algorithm, parameter table, captions, development evidence, AI record, and references are outside the 300-word explanation limit. Keep them concise and cross-reference shared evidence.
 
-- **Technical Explanation**
-  - Clarity and depth of your pseudo-code.
-  - Ability to explain how your code results in the final pattern.
+<a id="development-evidence"></a>
 
-- **Code Quality**
-  - Clean, readable, and well-commented code.
-  - Logical organization and structure.
+### Development Record
 
-- **Use of Git**
-  - Regular commits with meaningful messages.
-  - Proper repository structure.
+Every student includes a compact **Development Record**. One focused investigation can provide several kinds of evidence; reuse figures, code excerpts, and checks across the report and AI record.
 
-- **Documentation**
-  - Well-formatted `README.md` using Markdown.
-  - Inclusion of images and diagrams where appropriate.
+| Evidence | What to include |
+| --- | --- |
+| Intention and prediction | Your visual question and an expected effect before a chosen experiment. Credit the source of an initial approach. |
+| Meaningful revision | One before/after expression, code excerpt, diff, or commit showing a change to a spatial rule or channel relationship; explain why you made it. |
+| Parameter study | Three labeled values of one meaningful parameter, shown together. Keep domain, resolution, other settings, seed, and other realized random parameters fixed. Record settings, prediction, observation, and final selection. |
+| Checks and reflection | One small numerical or intermediate-field check, plus the finer-resolution comparison above. State expectations, observations, conclusions, and what you learned or still question. |
 
----
+The selected final composition may be one of your parameter-study variants. A change to filenames or styling alone does not establish algorithm development. Your code and recorded settings must reproduce the final outputs.
+
+### Before You Submit
+
+- [ ] The code runs and reproduces the recorded outputs and settings.
+- [ ] Square images, continuous functions, meaningful components, channel rules, and matching surface meet the tasks.
+- [ ] Required figures display in the completed `README.md`; remove example code fences around image links.
+- [ ] The revision, parameter study, numerical check, and finer-grid comparison are documented.
+- [ ] Sources and AI assistance or non-use are disclosed.
+- [ ] Meaningful development commits and all final files are pushed; the latest report and figures display on GitHub.
+
+#### Git Checkpoints
+
+Use Git throughout your work in the individual repository. GitHub Desktop is sufficient. A **commit** records a version locally; a **push** uploads committed versions to GitHub.
+
+- Commit after meaningful steps: a new field, a revised channel relationship, a fix, a completed comparison, or a report update. Save a checkpoint before a substantial experiment you may want to undo.
+- At the end of each work session, commit and push your progress. Describe unfinished work honestly in the message. Push the final submission before the deadline.
+- Use descriptive messages, such as `Compare three lens strengths` or `Explain channel cancellation`. There is no required commit count or fixed time interval.
+
+In GitHub Desktop, review **Changes**, select relevant files, enter a summary, commit to the current branch, then **Push origin**. See the [commit and push guide](https://github.com/AdvancedComputationalDesign-SDU/ACD-Reference/blob/main/dev_tools/github_desktop/README.md#review-and-commit-changes).
+
+Include code, the report, and the required generated figures. Keep temporary outputs and local environments out of commits. After the final push, open GitHub and verify the latest files and rendered report. History supports your explanations; commit quantity alone does not demonstrate learning.
 
 ## Resources
 
-- **NumPy Documentation**: [https://numpy.org/doc/](https://numpy.org/doc/)
-- **Matplotlib Documentation**: [https://matplotlib.org/stable/contents.html](https://matplotlib.org/stable/contents.html)
-- **scikit-image Documentation**: [https://scikit-image.org/docs/stable/](https://scikit-image.org/docs/stable/)
-- **OpenCV Documentation**: [https://docs.opencv.org/master/](https://docs.opencv.org/master/)
-- **Markdown Guide**: [Reference Repo - markdown](https://github.com/AdvancedComputationalDesign-SDU/ACD-E24-Reference/tree/main/markdown)
-- **GitHub Desktop Guide**: [Reference Repo - git](https://github.com/AdvancedComputationalDesign-SDU/ACD-E24-Reference/tree/main/git)
+- [Original A1 assignment brief](https://github.com/AdvancedComputationalDesign-SDU/Assignment1_Template/blob/8c5c2dde33efdc8ada960a5eaef2698d3b72498d/BRIEF.md)
+- [Week 5 tutorial on turning an RGB composition into a surface](https://github.com/AdvancedComputationalDesign-SDU/ACD-Tutorials/blob/eed69231f65d2c366c5b2cda90d24563bbb96362/Week05/tutorial/05_2d_and_3d_visualization.py)
+- [ACD-Tutorials setup and course exercises](https://github.com/AdvancedComputationalDesign-SDU/ACD-Tutorials)
+- [Development tools](https://github.com/AdvancedComputationalDesign-SDU/ACD-Reference/blob/main/dev_tools/README.md), [Markdown guide](https://github.com/AdvancedComputationalDesign-SDU/ACD-Reference/blob/main/dev_tools/markdown/README.md), and [GitHub Desktop guide](https://github.com/AdvancedComputationalDesign-SDU/ACD-Reference/blob/main/dev_tools/github_desktop/README.md)
+- [NumPy documentation](https://numpy.org/doc/) and [Matplotlib surface plots](https://matplotlib.org/stable/api/_as_gen/mpl_toolkits.mplot3d.axes3d.Axes3D.plot_surface.html)
 
----
+## Academic Integrity and AI Tool Use
+
+AI assistance is optional; no paid service is required. Explanations, feedback, debugging, refactoring, and implementation assistance are permitted. You remain responsible for submitted code, tests, figures, mathematics, and writing, including adapted or manually retyped generated material.
+
+In your **AI Assistance Record**:
+
+1. **Tools and scope:** Name each interface, model/version where known, approximate date, mode (chat, autocomplete, or agent), and affected parts of the submission.
+2. **Selected interactions:** Include two or three consequential interactions where available: actual prompts or agent instructions, relevant response/code excerpts, and enough context to interpret them. Report fewer if fewer occurred. Summarize routine autocomplete with a representative accepted change when there was no prompt.
+3. **Contribution and decision:** Identify the affected file/block and a before/after excerpt, diff, or commit. Explain what you accepted, adapted, or rejected and why. If assistance was conceptual only, say so. Credit an AI-supplied initial approach and explain how you developed it. An AI error or rejected suggestion is not required.
+4. **Checks and learning:** State an expectation you can explain, a result you personally inspected, your conclusion, and what you learned or still question. Distinguish agent-written tests or agent-executed commands from your own interpretation. For agents, identify affected files or the relevant diff and retained changes. Reuse Development Record evidence where relevant.
+
+A complete conversation history is not routinely required. Remove credentials and private personal information from excerpts. If you used no AI, state that explicitly and complete the same Development Record.
+
+Permitted AI use itself attracts no penalty; students using no AI can meet every criterion. Prompt quantity or an AI-generated reflection alone does not establish understanding. Describe the actual development process and credit generated contributions. Cite original sources as well as acknowledging AI, and respect licenses.
+
+Conceptual discussion and feedback are welcome. Your individual submission must represent your decisions and understanding; do not copy another student's solution or share a complete solution for others to submit. The [SDU generative AI rules](https://sdunet.dk/en/undervisning-og-eksamen/uddannelse/vejledning/gai) and course examination rules apply.
 
 ## Contact
 
-If you have any questions or need clarification, please reach out to your instructor.
-
----
+Email the instructor or use the course forum for questions about the brief. For help with your implementation, include the relevant file or code excerpt, what you tried, and what you observed.

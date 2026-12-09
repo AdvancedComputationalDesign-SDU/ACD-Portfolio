@@ -1,13 +1,15 @@
 ---
 layout: default
-title: "A1: NumPy Array Manipulation for 2D Pattern Generation"
+title: "A1: Parametric RGB Composition and 3D Surfaces"
 nav_order: 1
 has_children: true
+has_toc: false
 permalink: /A1/
-search_exclude: true
 nav_exclude: false
+search_exclude: true
 ---
 
-<meta http-equiv="refresh" content="0; url={{ '/A1/README.html' | relative_url }}">
+{% assign documentation = '/A1/README.html' | relative_url %}
+<meta http-equiv="refresh" content="0; url={{ documentation }}">
 
-Redirecting to Project Documentation. If you are not redirected automatically, [click here]({{ '/A1/README.html' | relative_url }}).
+[Open Project Documentation]({{ documentation }}).

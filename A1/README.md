@@ -1,35 +1,26 @@
----
-layout: default
-title: Project Documentation
-parent: "A1: NumPy Array Manipulation for 2D Pattern Generation"
-nav_order: 2
-nav_exclude: false
-search_exclude: false
----
+# Assignment 1: Parametric RGB Composition and 3D Surfaces
 
-# Assignment 1: NumPy Array Manipulation for 2D Pattern Generation
+[View assignment on GitHub](https://github.com/AdvancedComputationalDesign-SDU/Assignment1_Template/tree/8c5c2dde33efdc8ada960a5eaef2698d3b72498d)
 
-[View on GitHub]({{ site.github.repository_url }})
-
-![Example Image](images/perlin_moire.png)
+![Red, green and blue bands bending across a moiré pattern](images/a1_brief_image.png)
 
 ## Objective
 
-The goal of this assignment is to create a Python program using NumPy to manipulate a 2-dimensional array and transform a blank canvas into a patterned image. You are asked apply various array operations, introduce randomness, and work with RGB channels to produce full-color images.
+Design a square RGB composition whose larger visual structure emerges from interacting continuous mathematical functions. Explore how relatively simple rules can produce interference, distortion, apparent depth, or unexpected color relationships. Then represent the same composition as a colored 3D surface in Matplotlib.
 
 ---
 
-## Repository structure
+## Repository Structure
 
-```
+Replace this README with the completed report from your A1 repository.
+
+```text
 A1/
-├── index.md                    # Do not edit front matter or content
-├── README.md                   # Project documentation; Keep front matter, replace the rest with your project documentation
-├── BRIEF.md                    # Assignment brief; Do not edit front matter or content
-├── pattern_generator.py        # Your code implementation
-└── images/                     # Add diagram, intermediary, and final images here
-    ├── perlin_moire.png        # Assignment brief image; Do not delete
+├── index.md               # Assignment navigation
+├── README.md              # Your project documentation
+├── BRIEF.md               # Assignment brief
+├── pattern_generator.py   # NumPy composition and surface generation
+└── images/                # Diagrams, intermediate results and final figures
+    ├── a1_brief_image.png  # Example from the assignment brief
     └── ...
 ```
-
----

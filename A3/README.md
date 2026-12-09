@@ -1,36 +1,36 @@
----
-layout: default
-title: Project Documentation
-parent: "A3: Parametric Structural Canopy"
-nav_order: 2
-nav_exclude: false
-search_exclude: false
----
+# Assignment 3: Adaptive Surface Panelization
 
-# Assignment 3: Parametric Structural Canopy
+[View assignment on GitHub](https://github.com/AdvancedComputationalDesign-SDU/Assignment3_Template/tree/c7860984758b519f56afb856168db19746988b81)
 
-[View on GitHub]({{ site.github.repository_url }})
-
-![Example Canopy](images/canopy.jpg)
+![A surface panelized with a non-uniform UV grid](images/a3_brief_image.png)
 
 ## Objective
 
-In this assignment you will design and generate a **parametric structural canopy** in **Grasshopper** using the **GhPython (Python 3)** component. You will combine: (1) a **NumPy-driven heightmap** that modulates a NURBS surface, (2) **tessellation** of the resulting surface, and (3) **recursive, branching vertical supports** with controlled randomness. Your goal is to produce a small **family of design solutions** by varying parameters and algorithms, then communicate your process and results in a clear, reproducible report. You are asked to present **three** visually distinct designs. Each design must vary at least **two** of the implemented computational logic (heightmap-based surface geometry, tessellation strategy, branching supports).
+Build a heightmap-driven NURBS surface in Rhino 8 Grasshopper with Python 3. Start with a regular quad layout. Use the measured fit of the panels to decide where to add one whole U or V grid line per pass. Compare how different starting grids develop over successive refinement passes.
 
 ---
 
 ## Repository Structure
 
-```
+Replace this README with the completed report from your A3 repository. Save your finished `adaptive_panelization.gh` beside `README.md`.
+
+```text
 A3/
-├── index.md                    # Do not edit front matter or content
-├── README.md                   # Project documentation; Keep front matter, replace the rest with your project documentation
-├── BRIEF.md                    # Assignment brief; Do not edit front matter or content
-├── parametric_canopy.py        # Your code implementation
-├── parametric_canopy.gh        # Your grasshopper definition
-└── images/                     # Add diagram, intermediary, and final images here
-    ├── canopy.png              # Assignment brief image; Do not delete
+├── index.md                           # Assignment navigation
+├── README.md                          # Your project documentation
+├── BRIEF.md                           # Assignment brief
+├── surface_generation.py              # Reference surface
+├── adaptive_panelization.py           # Panel layout and refinement
+├── adaptive_surface_panelization.gh   # Starter Grasshopper definition
+└── images/                            # Layouts and refinement comparisons
+    ├── a3_brief_image.png            # Example from the assignment brief
     └── ...
 ```
 
----
+## Run Instructions
+
+In your report, explain how to open the definition and reproduce your starting grids and refinement checkpoints. Paste this Markdown link into that section so readers can download your finished model.
+
+```md
+[Download my Grasshopper definition](adaptive_panelization.gh)
+```
